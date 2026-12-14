@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUNES</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ESCENA 1: PORTADA -->
+
+    <section id="home-scene" class="scene active">
+
+        <header class="main-title">
+            <h1>NOSTREDAME</h1>
+            <p>El arte de descubrir la verdad</p>
+        </header>
+
+        <main class="home-content">
+
+            <p class="intro-text">
+                Un antiguo grimorio guarda una asignación de verdad
+                desconocida. Utiliza las runas lógicas para descubrirla.
+            </p>
+
+            <button id="new-game-button">Nueva partida</button>
+
+            <button id="instructions-button" class="secondary-button">
+                Cómo jugar
+            </button>
+
+        </main>
+
+        <footer>
+            NOSTREDAME · Juego de deducción proposicional
+        </footer>
+
+    </section>
+
+
+    <!-- ESCENA 2: INSTRUCCIONES -->
+
+    <section id="instructions-scene" class="scene">
+
+        <header>
+            <h1>Cómo jugar</h1>
+        </header>
+
+        <main class="instructions-content">
+
+            <h2>Tu objetivo</h2>
+
+            <p>
+                Existen tres proposiciones desconocidas: P, Q y R.
+                Cada una puede ser verdadera o falsa.
+                Tu objetivo es descubrir sus valores.
+            </p>
+
+            <h2>Los conectores lógicos</h2>
+
+            <ul>
+                <li><strong>∧ Conjunción:</strong> ambas proposiciones deben ser verdaderas.</li>
+                <li><strong>∨ Disyunción:</strong> al menos una debe ser verdadera.</li>
+                <li><strong>→ Implicación:</strong> si la primera es verdadera, la segunda también debe serlo.</li>
+                <li><strong>↔ Equivalencia:</strong> ambas deben tener el mismo valor.</li>
+            </ul>
+
+            <h2>Las consultas</h2>
+
+            <p>
+                Cada hechizo revela si la fórmula construida es
+                verdadera o falsa bajo la asignación secreta.
+            </p>
+
+            <p>
+                Dispones de cinco hechizos y tres intentos de deducción.
+            </p>
+
+            <button id="instructions-back-button">
+                Volver
+            </button>
+
+        </main>
+
+    </section>
+
+
+    <!-- ESCENA 3: PREPARACION -->
+
+    <section id="setup-scene" class="scene">
+
+        <header>
+            <h1>Nueva partida</h1>
+            <p>Prepara tu investigación</p>
+        </header>
+
+        <main class="setup-content">
+
+            <div class="setup-panel">
+
+                <h2>Configuración</h2>
+
+                <p>
+                    Tu investigación utilizará tres proposiciones
+                    y los siguientes recursos:
+                </p>
+
+                <div class="setup-option">
+                    <span>Proposiciones</span>
+                    <strong>3</strong>
+                </div>
+
+                <div class="setup-option">
+                    <span>Hechizos disponibles</span>
+                    <strong>5</strong>
+                </div>
+
+                <div class="setup-option">
+                    <span>Intentos de deducción</span>
+                    <strong>3</strong>
+                </div>
+
+                <button id="begin-game-button">
+                    Abrir el grimorio
+                </button>
+
+                <button id="setup-back-button" class="secondary-button">
+                    Volver a la portada
+                </button>
+
+            </div>
+
+        </main>
+
+    </section>
+
+
+    <!-- ESCENA 4: PARTIDA -->
+
+    <section id="game-scene" class="scene">
+
+        <header class="game-header">
+
+            <h1>NOSTREDAME</h1>
+            <p>Descubre la asignación secreta</p>
+
+            <button id="exit-game-button" class="secondary-button">
+                Salir de la partida
+            </button>
+
+        </header>
+
+
+        <main class="game-content">
+
+            <!-- PROPOSICIONES -->
+
+            <section class="propositions-section">
+
+                <h2>Las tres proposiciones</h2>
+
+                <div class="propositions">
+
+                    <div class="proposition">
+                        <img src="assets/cristal.png" alt="Cristal mágico">
+                        <h3>Cristal</h3>
+                        <span>P</span>
+                    </div>
+
+                    <div class="proposition">
+                        <img src="assets/puerta.png" alt="Puerta antigua">
+                        <h3>Puerta</h3>
+                        <span>Q</span>
+                    </div>
+
+                    <div class="proposition">
+                        <img src="assets/cofre.png" alt="Cofre antiguo">
+                        <h3>Cofre</h3>
+                        <span>R</span>
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAJES DE ESTADO -->
+
+                <div id="game-status" class="status-message">
+
+                    <p id="message">
+                        Inicia tu investigación.
+                    </p>
+
+                    <button id="continue-button" class="continue-button" hidden>
+                        Seguir jugando
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- GRIMORIO -->
+
+            <section class="grimoire-section">
+
+                <h2>El grimorio</h2>
+
+                <div class="book-container">
+
+                    <img
+                        src="assets/grimorio.png"
+                        alt="Grimorio abierto"
+                        id="grimoire-image"
+                    >
+
+                    <div class="book-page left-page">
+
+                        <h3>Tabla de valores</h3>
+
+                        <div class="table-container">
+
+                            <table id="truth-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>P</th>
+                                        <th>Q</th>
+                                        <th>P ∧ Q</th>
+                                        <th>P ∨ Q</th>
+                                        <th>P → Q</th>
+                                        <th>P ↔ Q</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="truth-table-body"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="book-page right-page">
+
+                        <h3>Historial de hechizos</h3>
+
+                        <ul id="history-list">
+                            <li>Aún no has realizado consultas.</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONSTRUCTOR DE HECHIZOS -->
+
+            <section class="spell-section">
+
+                <h2>Construcción de hechizos</h2>
+
+                <p>
+                    Selecciona dos proposiciones y el conector
+                    lógico que deseas utilizar.
+                </p>
+
+                <div class="spell-builder">
+
+                    <select id="left-variable">
+                        <option value="p">P - Cristal</option>
+                        <option value="q">Q - Puerta</option>
+                        <option value="r">R - Cofre</option>
+                    </select>
+
+
+                    <select id="operator">
+                        <option value="AND">Y (∧)</option>
+                        <option value="OR">O (∨)</option>
+                        <option value="IMPLIES">Implicación (→)</option>
+                        <option value="IFF">Equivalencia (↔)</option>
+                    </select>
+
+
+                    <select id="right-variable">
+                        <option value="p">P - Cristal</option>
+                        <option value="q">Q - Puerta</option>
+                        <option value="r">R - Cofre</option>
+                    </select>
+
+                </div>
+
+                <button id="cast-button">Lanzar hechizo</button>
+
+                <h3 id="spell-result">Resultado: —</h3>
+
+                <p>
+                    Hechizos restantes:
+                    <strong id="queries-left">5</strong>
+                </p>
+
+            </section>
+
+
+            <!-- DEDUCCION FINAL -->
+
+            <section class="guess-section">
+
+                <h2>Tu deducción</h2>
+
+                <p>
+                    Cuando estés preparado, indica los valores
+                    que crees que corresponden a cada proposición.
+                </p>
+
+                <p>
+                    Intentos de deducción restantes:
+                    <strong id="guesses-left">3</strong>
+                </p>
+
+                <div class="guess-builder">
+
+                    <label>
+                        P
+                        <select id="guess-p">
+                            <option value="true">Verdadero</option>
+                            <option value="false">Falso</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Q
+                        <select id="guess-q">
+                            <option value="true">Verdadero</option>
+                            <option value="false">Falso</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        R
+                        <select id="guess-r">
+                            <option value="true">Verdadero</option>
+                            <option value="false">Falso</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <button id="guess-button">Comprobar solución</button>
+
+            </section>
+
+        </main>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="logic.js"></script>
+    <script src="game.js"></script>
+
+</body>
+</html>
