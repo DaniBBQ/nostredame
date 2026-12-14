@@ -1,6 +1,6 @@
 
 // ============================================
-// RUNES - MOTOR DE LOGICA PROPOSICIONAL
+// NOSTREDAME - MOTOR DE LOGICA PROPOSICIONAL
 // ============================================
 
 // 1. CONECTORES LOGICOS
